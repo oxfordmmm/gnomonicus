@@ -185,7 +185,7 @@ def populateVariants(
         )
         lineage = (
             mykrobe.get("lineage", {}).get("lineage", [])[0]
-            if mykrobe.get("lineage") and mykrobe.get("lineage").get("lineage")
+            if mykrobe.get("lineage") and mykrobe.get("lineage", {}).get("lineage")
             else None
         )
         for item in [species, lineage]:
@@ -473,7 +473,7 @@ def populateMutations(
         )
         lineage = (
             mykrobe.get("lineage", {}).get("lineage", [])[0]
-            if mykrobe.get("lineage") and mykrobe.get("lineage").get("lineage")
+            if mykrobe.get("lineage") and mykrobe.get("lineage", {}).get("lineage")
             else None
         )
         for item in [species, lineage]:
