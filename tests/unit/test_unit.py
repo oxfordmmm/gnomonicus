@@ -3052,6 +3052,7 @@ def test_15():
     # Recursive_eq reports neat places they differ
     recursive_eq(ordered(expectedJSON), ordered(actualJSON))
 
+
 def test_16():
     """No variants/mutations/effects/predictions from VCF but mykrobe lineage bovis BCG
     Input:
@@ -3087,7 +3088,16 @@ def test_16():
         vcfStem, path, diff, True, True, sample, catalogue=[catalogue], mykrobe=mykrobe
     )
     mutations = gnomonicus.populateMutations(
-        vcfStem, path, diff, reference, sample, [catalogue], True, True, [], mykrobe=mykrobe
+        vcfStem,
+        path,
+        diff,
+        reference,
+        sample,
+        [catalogue],
+        True,
+        True,
+        [],
+        mykrobe=mykrobe,
     )
     _e, _phenotypes, _ = gnomonicus.populateEffects(
         path, catalogue, mutations, vcfStem, True, True, reference
@@ -3102,6 +3112,7 @@ def test_16():
     assert len(variants) == 2
     assert len(mutations) == 2
     assert len(effects) == 1
+
 
 def test_17():
     """No variants/mutations/effects/predictions from VCF but mykrobe lineage canettii
@@ -3138,7 +3149,16 @@ def test_17():
         vcfStem, path, diff, True, True, sample, catalogue=[catalogue], mykrobe=mykrobe
     )
     mutations = gnomonicus.populateMutations(
-        vcfStem, path, diff, reference, sample, [catalogue], True, True, [], mykrobe=mykrobe
+        vcfStem,
+        path,
+        diff,
+        reference,
+        sample,
+        [catalogue],
+        True,
+        True,
+        [],
+        mykrobe=mykrobe,
     )
     _e, _phenotypes, _ = gnomonicus.populateEffects(
         path, catalogue, mutations, vcfStem, True, True, reference
