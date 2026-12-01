@@ -5,6 +5,7 @@ catalogue
 """
 
 import argparse
+import json
 import logging
 import os
 import time
@@ -46,6 +47,12 @@ def main():
         required=False,
         default=None,
         help="The path to a supplementary genbank file of an annotated assembly. This is used for calling gene presence mutations.",
+    )
+    parser.add_argument(
+        "--mykrobe",
+        required=False,
+        default=None,
+        help="The path to a Mykrobe JSON file. This is used for calling lineage resistances.",
     )
     parser.add_argument(
         "--catalogue_file",
@@ -199,6 +206,11 @@ def main():
     supplementary_genomes = []
     if options.supplementary_genbank is not None:
         supplementary_genomes = grumpy.parse_genbank(options.supplementary_genbank)
+    
+    if options.mykrobe:
+        mykrobe_json = json.load(open(options.mykrobe))
+    else:
+        mykrobe_json = None
 
     logging.debug("Loaded reference genome")
 
@@ -263,6 +275,7 @@ def main():
         samples,
         catalogue=resistanceCatalogue,
         parquet=options.parquet,
+        mykrobe=mykrobe_json,
     )
     logging.debug("Populated and saved variants.csv")
 
@@ -277,6 +290,7 @@ def main():
         options.resistance_genes,
         supplementary_genomes,
         parquet=options.parquet,
+        mykrobe=mykrobe_json,
     )
     if mutations is None:
         logging.info(

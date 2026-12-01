@@ -103,6 +103,7 @@ def populateVariants(
     samples: list[grumpy.Genome],
     catalogue: list[piezo.ResistanceCatalogue] | None = None,
     parquet: bool = False,
+    mykrobe: dict | None = None,
 ) -> pd.DataFrame:
     """Populate and save the variants DataFrame as a CSV
 
@@ -115,6 +116,7 @@ def populateVariants(
         samples (list[grumpy.Genome]): Sample genome objects
         catalogue (list[piezo.ResistanceCatalogue] | None, optional): Catalogue for determining FRS or COV for minority populations. If None is given, FRS is assumed. Defaults to None
         parquet (bool, optional): Whether to write the parquet of the dataframe instead of a CSV. Defaults to False.
+        mykrobe (dict | None, optional): Mykrobe output dictionary to add to the variants table. Defaults to None
 
     Returns:
         pd.DataFrame: DataFrame of the variants
@@ -173,6 +175,24 @@ def populateVariants(
             vals["gene"].append(variant.gene_name)
             vals["gene_position"].append(variant.gene_position)
             vals["codon_idx"].append(variant.codon_idx)
+    
+    if mykrobe is not None:
+        # Add species and lineage from mykrobe to the variants table
+        species = next(iter(mykrobe.get("species", {}).keys())) if mykrobe.get("species") else None
+        lineage = mykrobe.get("lineage", {}).get("lineage", [])[0] if mykrobe.get("lineage") and mykrobe.get("lineage").get("lineage") else None
+        for item in [species, lineage]:
+            if item is None:
+                continue
+            vals["variant"].append("lineage:"+item)
+            vals["nucleotide_index"].append(None)
+            vals["indel_length"].append(None)
+            vals["indel_nucleotides"].append(None)
+            vals["vcf_evidence"].append(None)
+            vals["vcf_idx"].append(None)
+            vals["gene"].append(None)
+            vals["gene_position"].append(None)
+            vals["codon_idx"].append(None)
+
 
     # Use of Int64 rather than int is required here as pandas doesn't allow mixed int/None
     variants = pd.DataFrame(vals).astype(
@@ -191,7 +211,7 @@ def populateVariants(
         genes = getGenes(samples, catalogue, resistanceGenesOnly)
         to_drop = []
         for idx, row in variants.iterrows():
-            if row["gene"] not in genes:
+            if row["gene"] not in genes and "lineage:" not in row["variant"]:
                 # Not a variant we're interested in, so remove
                 to_drop.append(idx)
 
@@ -335,6 +355,7 @@ def populateMutations(
     resistanceGenesOnly: bool,
     supplementary_genomes: list[grumpy.Genome],
     parquet: bool = False,
+    mykrobe: dict | None = None,
 ) -> pd.DataFrame | None:
     """Popuate and save the mutations DataFrame as a CSV, then return it for use in predictions
 
@@ -349,6 +370,7 @@ def populateMutations(
         resistanceGenesOnly (bool): Whether to use just genes present in the resistance catalogue
         supplementary_genomes (list[grumpy.Genome]): Supplementary genomes to use for predictions
         parquet (bool, optional): Whether to write the parquet of the dataframe instead of CSV. Defaults to False.
+        mykrobe (dict | None, optional): Mykrobe lineage calls. Defaults to None.
 
     Raises:
         MissingFieldException: Raised when the mutations DataFrame does not contain the required fields
@@ -429,6 +451,27 @@ def populateMutations(
             mutations["nucleotide_index"].append(None)
             mutations["gene_position"].append(None)
             mutations["codes_protein"].append(gene.coding)
+            mutations["indel_length"].append(None)
+            mutations["indel_nucleotides"].append("")
+            mutations["amino_acid_number"].append(None)
+            mutations["amino_acid_sequence"].append("")
+            mutations["number_nucleotide_changes"].append(None)
+
+    if mykrobe is not None:
+        # Add species and lineage from mykrobe to the variants table
+        species = next(iter(mykrobe.get("species", {}).keys())) if mykrobe.get("species") else None
+        lineage = mykrobe.get("lineage", {}).get("lineage", [])[0] if mykrobe.get("lineage") and mykrobe.get("lineage").get("lineage") else None
+        for item in [species, lineage]:
+            if item is None:
+                continue
+            mutations["gene"].append("")
+            mutations["mutation"].append("lineage:"+item)
+            mutations["ref"].append("")
+            mutations["alt"].append("")
+            mutations["nucleotide_number"].append(None)
+            mutations["nucleotide_index"].append(None)
+            mutations["gene_position"].append(None)
+            mutations["codes_protein"].append(None)
             mutations["indel_length"].append(None)
             mutations["indel_nucleotides"].append("")
             mutations["amino_acid_number"].append(None)
@@ -1002,7 +1045,7 @@ def populateEffects(
     sample_mutations = getMutations(mutations, resistanceCatalogue, references)
     for gene, mutation in tqdm(sample_mutations):
         # Get the prediction
-        if gene is not None:
+        if gene:
             if mutation:
                 prediction = resistanceCatalogue.predict(
                     gene + "@" + mutation, show_evidence=True
@@ -1011,8 +1054,12 @@ def populateEffects(
                 # Gene or lineage is present but no mutation, so just use the gene name
                 prediction = resistanceCatalogue.predict(gene, show_evidence=True)
         else:
-            # This is a multi-mutation so is already of required format
-            prediction = resistanceCatalogue.predict(mutation, show_evidence=True)
+            if "lineage:" in mutation:
+                # This is a lineage
+                prediction = resistanceCatalogue.predict(mutation.replace("lineage:", ""), show_evidence=True)
+            else:
+                # This is a multi-mutation so is already of required format
+                prediction = resistanceCatalogue.predict(mutation, show_evidence=True)
 
         # If the prediction is interesting, iter through drugs to find predictions
         if prediction != "S" and not isinstance(prediction, str):
