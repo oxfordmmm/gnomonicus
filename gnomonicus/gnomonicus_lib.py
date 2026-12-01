@@ -175,15 +175,23 @@ def populateVariants(
             vals["gene"].append(variant.gene_name)
             vals["gene_position"].append(variant.gene_position)
             vals["codon_idx"].append(variant.codon_idx)
-    
+
     if mykrobe is not None:
         # Add species and lineage from mykrobe to the variants table
-        species = next(iter(mykrobe.get("species", {}).keys())) if mykrobe.get("species") else None
-        lineage = mykrobe.get("lineage", {}).get("lineage", [])[0] if mykrobe.get("lineage") and mykrobe.get("lineage").get("lineage") else None
+        species = (
+            next(iter(mykrobe.get("species", {}).keys()))
+            if mykrobe.get("species")
+            else None
+        )
+        lineage = (
+            mykrobe.get("lineage", {}).get("lineage", [])[0]
+            if mykrobe.get("lineage") and mykrobe.get("lineage").get("lineage")
+            else None
+        )
         for item in [species, lineage]:
             if item is None:
                 continue
-            vals["variant"].append("lineage:"+item)
+            vals["variant"].append("lineage:" + item)
             vals["nucleotide_index"].append(None)
             vals["indel_length"].append(None)
             vals["indel_nucleotides"].append(None)
@@ -192,7 +200,6 @@ def populateVariants(
             vals["gene"].append(None)
             vals["gene_position"].append(None)
             vals["codon_idx"].append(None)
-
 
     # Use of Int64 rather than int is required here as pandas doesn't allow mixed int/None
     variants = pd.DataFrame(vals).astype(
@@ -459,13 +466,21 @@ def populateMutations(
 
     if mykrobe is not None:
         # Add species and lineage from mykrobe to the variants table
-        species = next(iter(mykrobe.get("species", {}).keys())) if mykrobe.get("species") else None
-        lineage = mykrobe.get("lineage", {}).get("lineage", [])[0] if mykrobe.get("lineage") and mykrobe.get("lineage").get("lineage") else None
+        species = (
+            next(iter(mykrobe.get("species", {}).keys()))
+            if mykrobe.get("species")
+            else None
+        )
+        lineage = (
+            mykrobe.get("lineage", {}).get("lineage", [])[0]
+            if mykrobe.get("lineage") and mykrobe.get("lineage").get("lineage")
+            else None
+        )
         for item in [species, lineage]:
             if item is None:
                 continue
             mutations["gene"].append("")
-            mutations["mutation"].append("lineage:"+item)
+            mutations["mutation"].append("lineage:" + item)
             mutations["ref"].append("")
             mutations["alt"].append("")
             mutations["nucleotide_number"].append(None)
@@ -1056,7 +1071,9 @@ def populateEffects(
         else:
             if "lineage:" in mutation:
                 # This is a lineage
-                prediction = resistanceCatalogue.predict(mutation.replace("lineage:", ""), show_evidence=True)
+                prediction = resistanceCatalogue.predict(
+                    mutation.replace("lineage:", ""), show_evidence=True
+                )
             else:
                 # This is a multi-mutation so is already of required format
                 prediction = resistanceCatalogue.predict(mutation, show_evidence=True)

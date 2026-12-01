@@ -206,7 +206,7 @@ def main():
     supplementary_genomes = []
     if options.supplementary_genbank is not None:
         supplementary_genomes = grumpy.parse_genbank(options.supplementary_genbank)
-    
+
     if options.mykrobe:
         mykrobe_json = json.load(open(options.mykrobe))
     else:
