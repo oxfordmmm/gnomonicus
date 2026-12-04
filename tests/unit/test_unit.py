@@ -3053,6 +3053,128 @@ def test_15():
     recursive_eq(ordered(expectedJSON), ordered(actualJSON))
 
 
+def test_16():
+    """No variants/mutations/effects/predictions from VCF but mykrobe lineage bovis BCG
+    Input:
+        NC_045512.2-no-variants.vcf
+    Expect output:
+        variants: lineage:lineageBovis.BCG
+        mutations: lineage:lineageBovis.BCG
+        predictions: AAA -> R
+    """
+    # Setup
+    setupOutput("16")
+    reference = grumpy.parse_genbank("tests/test-cases/NC_045512.2.gbk")
+    catalogue = piezo.ResistanceCatalogue(
+        "tests/test-cases/NC_045512.2-test-catalogue.csv", prediction_subset_only=True
+    )
+
+    vcf = grumpy.VCFFile(
+        "tests/test-cases/NC_045512.2-no-variants.vcf",
+        True,
+        2,
+    )
+    vcfStem = "NC_045512.2-no-variants"
+
+    sample = [grumpy.mutate(reference[0], vcf)]
+
+    diff = [grumpy.GenomeDifference(reference[0], sample[0], grumpy.MinorType.COV)]
+
+    mykrobe = json.load(open("tests/test-cases/bovis_bcg_report.json"))
+
+    # Populate the tables
+    path = "tests/outputs/16/"
+    gnomonicus.populateVariants(
+        vcfStem, path, diff, True, True, sample, catalogue=[catalogue], mykrobe=mykrobe
+    )
+    mutations = gnomonicus.populateMutations(
+        vcfStem,
+        path,
+        diff,
+        reference,
+        sample,
+        [catalogue],
+        True,
+        True,
+        [],
+        mykrobe=mykrobe,
+    )
+    _e, _phenotypes, _ = gnomonicus.populateEffects(
+        path, catalogue, mutations, vcfStem, True, True, reference
+    )
+
+    # Check for expected values within csvs
+    variants = pd.read_csv(path + f"{vcfStem}.variants.csv")
+    mutations = pd.read_csv(path + f"{vcfStem}.mutations.csv")
+    effects = pd.read_csv(path + f"{vcfStem}.effects.csv")
+
+    # Should pull out entries for both `lineage:Mycobacterium_bovis` and `lineage:lineageBovis.BCG`
+    assert len(variants) == 2
+    assert len(mutations) == 2
+    assert len(effects) == 1
+
+
+def test_17():
+    """No variants/mutations/effects/predictions from VCF but mykrobe lineage canettii
+    Input:
+        NC_045512.2-no-variants.vcf
+    Expect output:
+        variants: lineage:Mycobacterium_canettii
+        mutations: lineage:Mycobacterium_canettii
+        predictions:
+    """
+    # Setup
+    setupOutput("17")
+    reference = grumpy.parse_genbank("tests/test-cases/NC_045512.2.gbk")
+    catalogue = piezo.ResistanceCatalogue(
+        "tests/test-cases/NC_045512.2-test-catalogue.csv", prediction_subset_only=True
+    )
+
+    vcf = grumpy.VCFFile(
+        "tests/test-cases/NC_045512.2-no-variants.vcf",
+        True,
+        2,
+    )
+    vcfStem = "NC_045512.2-no-variants"
+
+    sample = [grumpy.mutate(reference[0], vcf)]
+
+    diff = [grumpy.GenomeDifference(reference[0], sample[0], grumpy.MinorType.COV)]
+
+    mykrobe = json.load(open("tests/test-cases/canettii_report.json"))
+
+    # Populate the tables
+    path = "tests/outputs/17/"
+    gnomonicus.populateVariants(
+        vcfStem, path, diff, True, True, sample, catalogue=[catalogue], mykrobe=mykrobe
+    )
+    mutations = gnomonicus.populateMutations(
+        vcfStem,
+        path,
+        diff,
+        reference,
+        sample,
+        [catalogue],
+        True,
+        True,
+        [],
+        mykrobe=mykrobe,
+    )
+    _e, _phenotypes, _ = gnomonicus.populateEffects(
+        path, catalogue, mutations, vcfStem, True, True, reference
+    )
+
+    # Check for expected values within csvs
+    variants = pd.read_csv(path + f"{vcfStem}.variants.csv")
+    mutations = pd.read_csv(path + f"{vcfStem}.mutations.csv")
+    effects = pd.read_csv(path + f"{vcfStem}.effects.csv")
+
+    # Should pull out entries for just `lineage:Mycobacterium_canettii`
+    assert len(variants) == 1
+    assert len(mutations) == 1
+    assert len(effects) == 0
+
+
 def compare_effects(effects: pd.DataFrame, expected: [str]) -> None:
     """Compare an effects DataFrame with the expected values
 
