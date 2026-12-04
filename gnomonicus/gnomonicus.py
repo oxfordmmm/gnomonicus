@@ -248,11 +248,6 @@ def main():
     ]
     logging.debug("Got the genome difference")
 
-    # Complain if there are no variants when a VCF is provided
-    if vcf is not None and [diff.variants for diff in diffs] == [None for _ in diffs]:
-        logging.error("No variants detected!")
-        raise Exception("No variants detected!")  # noqa: TRY002
-
     # Get the variations and mutations
     variants = populateVariants(
         vcfStem,
