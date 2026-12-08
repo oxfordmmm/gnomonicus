@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "gnomonicus"
-version = "3.2.1"
+version = "3.2.2"
 description = "Python code to integrate results of tb-pipeline and provide an antibiogram, mutations and variants"
 authors = [
     { name = "Jeremy Westhead", email = "jeremy.westhead@ndm.ox.ac.uk" },
@@ -29,7 +29,7 @@ dependencies = [
     "vcf_subset>=2.0.1",
     "numpy==1.26.1",
     "pandas==2.1.1",
-    "tqdm==4.66.1",
+    "tqdm>=4.60.0",
     "pyarrow==25.0.1",
     "fastparquet==2026.5.0",
 ]
