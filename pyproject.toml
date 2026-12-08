@@ -25,7 +25,7 @@ keywords = [
 ]
 dependencies = [
     "bio-grumpy>=1.2.6",
-    "piezo>=0.10.1",
+    "piezo>=0.10.2",
     "vcf_subset>=2.0.1",
     "numpy==1.26.1",
     "pandas==2.1.1",
