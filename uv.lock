@@ -93,20 +93,20 @@ wheels = [
 
 [[package]]
 name = "bio-grumpy"
-version = "1.2.3"
+version = "1.2.6"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/5b/5a/98e3de8697f31d1d80b21a7cc4030266251e4117ea75e0255067108ac3b4/bio_grumpy-1.2.3.tar.gz", hash = "sha256:eb56ea841ce88fb9cd34805810003303e42b61c609aeaa825b426792b6e2e212", size = 6766134, upload-time = "2026-11-09T13:49:16.404Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/19/6d/87f0d8357499433aad2cd6e259c87d9c5153bd207b8bde3ad62c5eea4329/bio_grumpy-1.2.6.tar.gz", hash = "sha256:b962fe91c20c30712ae4fa67b5da865a554a148a70b7fa2fdfc1d76a516b5a4b", size = 6766540, upload-time = "2026-11-25T09:37:15.082Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/29/96/542dadcb952f83a9858cbf52c14468e82372944404b553e03bf261ddde39/bio_grumpy-1.2.3-cp39-abi3-manylinux2010_i686.manylinux_2_12_i686.whl", hash = "sha256:9da2062a9d5cdf88bafb6eb29181ce6abcf601cea0794da7fcb0c9228354a177", size = 766730, upload-time = "2026-11-09T13:49:07.109Z" },
-    { url = "https://files.pythonhosted.org/packages/14/b6/0aec1601ab3bbb4250d3e14a42f6675e334066d4da3a6e018f54316a69b2/bio_grumpy-1.2.3-cp39-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:0f8bbe4085b001ceb48de6485b31c177ad069c6b407f7bed9a21443129ef2c9e", size = 713752, upload-time = "2026-11-09T13:49:01.572Z" },
-    { url = "https://files.pythonhosted.org/packages/1c/35/4b32676c6aa617ac3abcf89ed554f1a23d79b333928a384095192219a41d/bio_grumpy-1.2.3-cp39-abi3-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:d9fadff2d64c9ae5fd4dfeb5ef3c6a74e1c94dd114c50d2a3f9aca4bce73bc08", size = 748588, upload-time = "2026-11-09T13:49:03.15Z" },
-    { url = "https://files.pythonhosted.org/packages/5f/a8/2db6505f85647c2f9a63453af7e6370050ae91c9c7559e7dc91e0f99bb2a/bio_grumpy-1.2.3-cp39-abi3-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:1b502c958450386b75e21f5c7e272ecf513f6a323da3633526f285d1c3578898", size = 785774, upload-time = "2026-11-09T13:49:04.397Z" },
-    { url = "https://files.pythonhosted.org/packages/8c/0f/57339041dfc894179e7689e506305e6cdc30d42e72fdb2e6702299efa5e9/bio_grumpy-1.2.3-cp39-abi3-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:95bc8807d72a70d1c2c53bec6a68d8b40c04da8067675174b3a3198146300046", size = 779855, upload-time = "2026-11-09T13:49:05.662Z" },
-    { url = "https://files.pythonhosted.org/packages/f3/9b/f22d3477546876a3cb50e7dc0a73b9f13100435c101eb61a6fb0d1ada73a/bio_grumpy-1.2.3-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:12993d9637b35b58510a8d3c2f97333625e25b520f50013c3478a68403d0d772", size = 742516, upload-time = "2026-11-09T13:49:08.861Z" },
-    { url = "https://files.pythonhosted.org/packages/c8/61/a9f7a38fea937be91364802e976209a416669daf0e646dc5e2030448c54d/bio_grumpy-1.2.3-cp39-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:79eae384dcd6a9490a42585110b94b796287498a6cff1b4f6c8436be4ee155c7", size = 892856, upload-time = "2026-11-09T13:49:10.517Z" },
-    { url = "https://files.pythonhosted.org/packages/1c/59/10dfdbebc30beb9bca4cf222871544329922941dfc598e56baff56a615c5/bio_grumpy-1.2.3-cp39-abi3-musllinux_1_2_armv7l.whl", hash = "sha256:74bdfbe1b31f958073a5d5db5c7c7134f2829d91334867417804e42d987225f0", size = 1024671, upload-time = "2026-11-09T13:49:12.016Z" },
-    { url = "https://files.pythonhosted.org/packages/52/f2/8693d16c79870f77963429e59c4cae597e3e51cc8c88a12a39ba44eda8a4/bio_grumpy-1.2.3-cp39-abi3-musllinux_1_2_i686.whl", hash = "sha256:5a18eac55b0ce9b61c09f3c5babb08b5a0a17cb55db0f05ae1bb379936ad5604", size = 975756, upload-time = "2026-11-09T13:49:13.528Z" },
-    { url = "https://files.pythonhosted.org/packages/72/6a/bd7c8be4f687e98e0ece56268a68e85ab2709cc01bd2d09178d3f07c8de4/bio_grumpy-1.2.3-cp39-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:328b55257cf2b3b40b7922722ef9f3fd3d17a41b3ab50a546e361bf4eb879ca9", size = 955021, upload-time = "2026-11-09T13:49:15.004Z" },
+    { url = "https://files.pythonhosted.org/packages/02/3a/5b9581d9238180cde195c8b698f6f9ce0e1a869e319a46ae8d3bcc15ef4b/bio_grumpy-1.2.6-cp39-abi3-manylinux2010_i686.manylinux_2_12_i686.whl", hash = "sha256:9c71333012b23988f43a47bf0eb8c880a60867bb9025a4e4a9c5d97bfc45c941", size = 767991, upload-time = "2026-11-25T09:37:06.418Z" },
+    { url = "https://files.pythonhosted.org/packages/55/1c/f87f6f82a50d1cd6fdc83fb03c4fe972b486414b8e2579d868263cb27a09/bio_grumpy-1.2.6-cp39-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:cb6d7048d44eecba9c150b83afff193407294dccd7478c3847f9b7a7af147952", size = 723920, upload-time = "2026-11-25T09:37:00.784Z" },
+    { url = "https://files.pythonhosted.org/packages/77/39/b7640007f2d368f4827a754e0d324020e7830fb467a1ea230a2be52f603b/bio_grumpy-1.2.6-cp39-abi3-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:7d5655c9ea60813b47167ed43c46ee5e060aff548db32c0648f81e08b89e13cb", size = 754203, upload-time = "2026-11-25T09:37:02.5Z" },
+    { url = "https://files.pythonhosted.org/packages/da/c0/eb9071106d67870314725d74861204ce458cfa7d9ded74b2aefc475c8fff/bio_grumpy-1.2.6-cp39-abi3-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:61267b848d92f1983f5a0ad51446bae981b6d24f977d10f704983378f9e1038b", size = 796165, upload-time = "2026-11-25T09:37:03.925Z" },
+    { url = "https://files.pythonhosted.org/packages/6e/ad/4577bff2ef98672b5be259621a8d038270207632332406e5f211fcfb76f4/bio_grumpy-1.2.6-cp39-abi3-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:8e8a9b7c8629bcc55780387877b1bdb56e491e7438c8be5501ca12df76227b65", size = 794987, upload-time = "2026-11-25T09:37:05.191Z" },
+    { url = "https://files.pythonhosted.org/packages/32/13/46218a6c4a74af354ad2de85951e16f032679fbba5eb2c28489b6869eccc/bio_grumpy-1.2.6-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:905516e490cf051446dc9e62ed3873ad92d03c86b6ee1a1add249578797f2a4f", size = 747971, upload-time = "2026-11-25T09:37:07.876Z" },
+    { url = "https://files.pythonhosted.org/packages/5c/b6/8a9358ae54174bcc96acabd8b938e61fc3e5f240d1c386d23cd80a676d02/bio_grumpy-1.2.6-cp39-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:11bac529c5a3622251450b0ca7b49694d645aedfb2b949146ede4f1fe1bcc1e3", size = 902646, upload-time = "2026-11-25T09:37:09.201Z" },
+    { url = "https://files.pythonhosted.org/packages/32/dd/6034e2629184eb1b6672a22492c29f5debf467f870c721bb4398a91e2b1c/bio_grumpy-1.2.6-cp39-abi3-musllinux_1_2_armv7l.whl", hash = "sha256:5939c0a24ca34dd5a7c0d568f11e919fba22e8017bb5e0493ebf05cb393a2bbd", size = 1029799, upload-time = "2026-11-25T09:37:10.424Z" },
+    { url = "https://files.pythonhosted.org/packages/2e/80/0d83b3ae7197ccd8838563c59a2a06307fa14fe2e76c8ee38d4f87018278/bio_grumpy-1.2.6-cp39-abi3-musllinux_1_2_i686.whl", hash = "sha256:fdd4f61065ee9b9dd5bba9c1a2bfc550ac206e14d30bd0e6b92057e415b24bcb", size = 975217, upload-time = "2026-11-25T09:37:11.846Z" },
+    { url = "https://files.pythonhosted.org/packages/10/51/916560593cda3bf8d5e9b595b12ae30380a39c3f767a86614935be91c41e/bio_grumpy-1.2.6-cp39-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:e26cc6e7b32b3a1cc176cb1be0aed8ae43548ed39f7cf0df2f781c2093a00bd4", size = 960593, upload-time = "2026-11-25T09:37:13.324Z" },
 ]
 
 [[package]]
@@ -574,7 +574,7 @@ wheels = [
 
 [[package]]
 name = "gnomonicus"
-version = "3.2.0"
+version = "3.2.1"
 source = { editable = "." }
 dependencies = [
     { name = "bio-grumpy" },
@@ -615,7 +615,7 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "bio-grumpy", specifier = ">=1.2.3" },
+    { name = "bio-grumpy", specifier = ">=1.2.6" },
     { name = "black", marker = "extra == 'dev'" },
     { name = "fastparquet", specifier = "==2026.5.0" },
     { name = "mkdocs", marker = "extra == 'docs'" },
@@ -630,12 +630,12 @@ requires-dist = [
     { name = "numpy", specifier = "==1.26.1" },
     { name = "pandas", specifier = "==2.1.1" },
     { name = "pandas-stubs", marker = "extra == 'dev'" },
-    { name = "piezo", specifier = ">=0.9.2" },
+    { name = "piezo", specifier = ">=0.10.1" },
     { name = "pyarrow", specifier = "==25.0.1" },
     { name = "recursive-diff", marker = "extra == 'dev'", specifier = "==1.1.0" },
     { name = "requests", marker = "extra == 'docs'", specifier = "==2.29.0" },
     { name = "ruff", marker = "extra == 'dev'" },
-    { name = "tqdm", specifier = "==4.66.1" },
+    { name = "tqdm", specifier = ">=4.60.0" },
     { name = "types-pytz", marker = "extra == 'dev'" },
     { name = "types-tqdm", marker = "extra == 'dev'" },
     { name = "typing-extensions", marker = "extra == 'dev'" },
@@ -1251,7 +1251,7 @@ wheels = [
 
 [[package]]
 name = "piezo"
-version = "0.9.2"
+version = "0.10.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pandas" },
@@ -1259,9 +1259,9 @@ dependencies = [
     { name = "pytest-cov" },
     { name = "ujson" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/2a/3a/93c0aeac29cb27a3ead3a9049782953322b05932de642013051952ae4e1d/piezo-0.9.2.tar.gz", hash = "sha256:06eb0e9cc3c54a3edb10741ec016edf81eb84cc8434ca39a4ddf274d018294c1", size = 25300, upload-time = "2026-08-19T09:04:10.313Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7d/19/3802b1e2a64872033d18ffa458210638b0418e46a3f7b2cfceed04a95850/piezo-0.10.1.tar.gz", hash = "sha256:dd0455e06e34050486de48259d8d3099f4d2448663249f6b5f258315cf1e5e28", size = 26854, upload-time = "2026-12-07T11:37:58.802Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4a/73/b079e44aae004140ab2f3ab5a8f42bca8d074029d69261977e1c24312f6d/piezo-0.9.2-py3-none-any.whl", hash = "sha256:e5326282516c455c27c353a92744c0bd21bafaf83888ede3135899daff663f06", size = 21231, upload-time = "2026-08-19T09:04:09.466Z" },
+    { url = "https://files.pythonhosted.org/packages/2f/c7/56587b6a424887b129172857a7df7482e71e15f4ab78f11ed33867c7c995/piezo-0.10.1-py3-none-any.whl", hash = "sha256:8956314e5d4b887f29a641278d98269c068b01e5f4b9124bbd4d16f0e0673f4c", size = 22167, upload-time = "2026-12-07T11:37:57.956Z" },
 ]
 
 [[package]]
