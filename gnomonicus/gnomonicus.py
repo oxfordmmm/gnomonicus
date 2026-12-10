@@ -217,11 +217,7 @@ def main():
             "species": {
                 species: {},
             },
-            "lineage": {
-                "lineage": [
-                    lineage
-                ]
-            }
+            "lineage": {"lineage": [lineage]},
         }
     else:
         mykrobe_json = None
