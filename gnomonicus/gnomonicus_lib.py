@@ -1089,6 +1089,8 @@ def populateEffects(
                     evidence: dict = {}
                 else:
                     pred, evidence = drug_pred
+                if isinstance(evidence, str):
+                    evidence = json.loads(evidence)
                 if pred == "S" and evidence.get("reporting_rule", "") in [
                     "minor allele, no matching rule found",
                     "null call, no matching rule found",
