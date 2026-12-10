@@ -208,7 +208,21 @@ def main():
         supplementary_genomes = grumpy.parse_genbank(options.supplementary_genbank)
 
     if options.mykrobe:
-        mykrobe_json = json.load(open(options.mykrobe))
+        # mykrobe_json = json.load(open(options.mykrobe))
+        table = pd.read_csv(options.mykrobe)
+        species = table[table["ENA_RUN_ACCESSION"] == vcfStem]["SPECIES"].values[0]
+        species = species.replace("M. ", "Mycobacterium_")
+        lineage = table[table["ENA_RUN_ACCESSION"] == vcfStem]["LINEAGE"].values[0]
+        mykrobe_json = {
+            "species": {
+                species: {},
+            },
+            "lineage": {
+                "lineage": [
+                    lineage
+                ]
+            }
+        }
     else:
         mykrobe_json = None
 
